@@ -37,7 +37,7 @@ class AuthControllerTest {
 
     @Test
     void register_returns_201_with_token() throws Exception {
-        RegisterRequest req = RegisterRequest.builder().email("u@x.com").password("pw1234").role(Role.PATIENT).build();
+        RegisterRequest req = RegisterRequest.builder().email("u@x.com").password("pw1234").build();
         when(service.register(any())).thenReturn(AuthResponse.builder().token("t").email("u@x.com").role(Role.PATIENT).build());
 
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(req)))
@@ -48,7 +48,7 @@ class AuthControllerTest {
 
     @Test
     void register_returns_409_on_duplicate_email() throws Exception {
-        RegisterRequest req = RegisterRequest.builder().email("u@x.com").password("pw1234").role(Role.PATIENT).build();
+        RegisterRequest req = RegisterRequest.builder().email("u@x.com").password("pw1234").build();
         when(service.register(any())).thenThrow(new EmailAlreadyExistsException("u@x.com"));
 
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(req)))
@@ -57,7 +57,7 @@ class AuthControllerTest {
 
     @Test
     void register_returns_400_on_invalid_body() throws Exception {
-        RegisterRequest bad = RegisterRequest.builder().email("not-email").password("123").role(null).build();
+        RegisterRequest bad = RegisterRequest.builder().email("not-email").password("123").build();
 
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(bad)))
                 .andExpect(status().isBadRequest());

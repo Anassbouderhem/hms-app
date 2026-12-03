@@ -10,6 +10,7 @@ import DoctorsPage from './pages/DoctorsPage';
 import AppointmentsPage from './pages/AppointmentsPage';
 import BillingPage from './pages/BillingPage';
 import LabTestsPage from './pages/LabTestsPage';
+import DocumentsPage from './pages/DocumentsPage';
 
 export default function App() {
   return (
@@ -63,6 +64,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Layout><LabTestsPage /></Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/documents"
+            element={
+              <ProtectedRoute>
+                <Layout><DocumentsPage /></Layout>
               </ProtectedRoute>
             }
           />

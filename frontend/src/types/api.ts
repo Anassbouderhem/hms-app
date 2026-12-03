@@ -14,7 +14,15 @@ export interface LoginRequest {
 export interface RegisterRequest {
   email: string;
   password: string;
-  role: Role;
+}
+
+export interface Document {
+  id: number;
+  patientId: number;
+  originalFilename: string;
+  contentType?: string | null;
+  size: number;
+  uploadedAt: string;
 }
 
 export interface Patient {

@@ -50,6 +50,12 @@ spring:
             - Path=/api/lab/**
           filters:
             - AuthenticationFilter
+        - id: document-service
+          uri: lb://document-service
+          predicates:
+            - Path=/api/documents/**
+          filters:
+            - AuthenticationFilter
 
 eureka:
   client:

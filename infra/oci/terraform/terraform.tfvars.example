@@ -1,0 +1,8 @@
+tenancy_ocid   = "ocid1.tenancy.oc1..REPLACE_ME"
+compartment_id = "ocid1.compartment.oc1..REPLACE_ME"
+region         = "eu-paris-1"
+
+# Use the Kubernetes version and a compatible Oracle Linux image from OCI.
+kubernetes_version = "v1.29.1"
+node_image_id      = "ocid1.image.oc1.eu-paris-1.REPLACE_ME"
+database_host      = "private-postgresql-endpoint.example"

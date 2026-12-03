@@ -233,6 +233,35 @@ services:
     networks:
       - hms-net
 
+  document-service:
+    build:
+      context: ./backend
+      dockerfile: document-service/Dockerfile
+    container_name: hms-document
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EUREKA_HOST: eureka-server
+      EUREKA_PORT: "8761"
+      JWT_SECRET: ${JWT_SECRET}
+      OCI_STORAGE_ENABLED: ${OCI_STORAGE_ENABLED:-false}
+      OCI_AUTH_MODE: ${OCI_AUTH_MODE:-instance}
+      OCI_REGION: ${OCI_REGION:-}
+      OCI_OBJECT_STORAGE_NAMESPACE: ${OCI_OBJECT_STORAGE_NAMESPACE:-}
+      OCI_OBJECT_STORAGE_BUCKET: ${OCI_OBJECT_STORAGE_BUCKET:-hms-documents}
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    ports:
+      - "8087:8087"
+    networks:
+      - hms-net
+
   frontend:
     build:
       context: ./frontend

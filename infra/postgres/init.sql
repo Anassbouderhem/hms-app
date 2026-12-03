@@ -7,3 +7,4 @@ CREATE DATABASE doctor_db;
 CREATE DATABASE appointment_db;
 CREATE DATABASE billing_db;
 CREATE DATABASE lab_db;
+CREATE DATABASE document_db;

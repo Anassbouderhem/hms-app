@@ -3,6 +3,7 @@ package com.hospital.auth.service;
 import com.hospital.auth.dto.AuthResponse;
 import com.hospital.auth.dto.LoginRequest;
 import com.hospital.auth.dto.RegisterRequest;
+import com.hospital.auth.entity.Role;
 import com.hospital.auth.entity.User;
 import com.hospital.auth.exception.EmailAlreadyExistsException;
 import com.hospital.auth.exception.InvalidCredentialsException;
@@ -40,7 +41,7 @@ public class AuthServiceImpl implements AuthService {
         User user = User.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole())
+                .role(Role.PATIENT)
                 .build();
         User saved = userRepository.save(user);
         return AuthResponse.builder()

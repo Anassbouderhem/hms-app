@@ -45,7 +45,7 @@ class AuthServiceImplTest {
 
     @BeforeEach
     void setup() {
-        registerReq = RegisterRequest.builder().email("u@x.com").password("pw1234").role(Role.PATIENT).build();
+        registerReq = RegisterRequest.builder().email("u@x.com").password("pw1234").build();
         loginReq = LoginRequest.builder().email("u@x.com").password("pw1234").build();
     }
 
@@ -66,7 +66,7 @@ class AuthServiceImplTest {
         assertThat(response.getToken()).isEqualTo("the-token");
         assertThat(response.getEmail()).isEqualTo("u@x.com");
         assertThat(response.getRole()).isEqualTo(Role.PATIENT);
-        verify(repository).save(any(User.class));
+        verify(repository).save(org.mockito.ArgumentMatchers.argThat(user -> user.getRole() == Role.PATIENT));
     }
 
     @Test

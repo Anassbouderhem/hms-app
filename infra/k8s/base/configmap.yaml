@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hms-config
+  namespace: hms
+data:
+  EUREKA_HOST: eureka-server
+  EUREKA_PORT: "8761"
+  POSTGRES_HOST: REPLACE_WITH_MANAGED_POSTGRES_PRIVATE_HOST
+  POSTGRES_PORT: "5432"
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_PORT: "5672"
+  OCI_STORAGE_ENABLED: "true"
+  OCI_AUTH_MODE: instance
+  OCI_REGION: eu-paris-1
+  OCI_OBJECT_STORAGE_NAMESPACE: REPLACE_WITH_OBJECT_STORAGE_NAMESPACE
+  OCI_OBJECT_STORAGE_BUCKET: hms-documents

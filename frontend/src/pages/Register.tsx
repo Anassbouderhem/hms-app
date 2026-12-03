@@ -1,14 +1,12 @@
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import type { Role } from '../types/api';
 
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<Role>('PATIENT');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -17,7 +15,7 @@ export default function Register() {
     setError(null);
     setSubmitting(true);
     try {
-      await register({ email, password, role });
+      await register({ email, password });
       navigate('/dashboard');
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Registration failed';
@@ -68,7 +66,7 @@ export default function Register() {
           </div>
 
           <h1 className="page-title">Create account</h1>
-          <p className="page-sub mb-6">Set up your credentials and pick a role.</p>
+          <p className="page-sub mb-6">Create a patient account to get started.</p>
 
           <label className="mb-4 block">
             <span className="label">Email</span>
@@ -93,15 +91,6 @@ export default function Register() {
               autoComplete="new-password"
             />
           </label>
-          <label className="mb-5 block">
-            <span className="label">Role</span>
-            <select value={role} onChange={(e) => setRole(e.target.value as Role)} className="input">
-              <option value="PATIENT">Patient</option>
-              <option value="DOCTOR">Doctor</option>
-              <option value="ADMIN">Admin</option>
-            </select>
-          </label>
-
           {error && <div className="alert-error mb-4">{error}</div>}
 
           <button type="submit" disabled={submitting} className="btn-primary w-full">

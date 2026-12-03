@@ -1,0 +1,226 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eureka-server
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: eureka-server } }
+  template:
+    metadata: { labels: { app: eureka-server } }
+    spec:
+      containers:
+        - name: eureka-server
+          image: hms-eureka-server:latest
+          ports: [{ containerPort: 8761 }]
+          readinessProbe: { httpGet: { path: /actuator/health, port: 8761 }, initialDelaySeconds: 20, periodSeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: eureka-server }
+spec:
+  selector: { app: eureka-server }
+  ports: [{ port: 8761, targetPort: 8761 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api-gateway }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: api-gateway } }
+  template:
+    metadata: { labels: { app: api-gateway } }
+    spec:
+      containers:
+        - name: api-gateway
+          image: hms-api-gateway:latest
+          ports: [{ containerPort: 8080 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+          readinessProbe: { httpGet: { path: /actuator/health, port: 8080 }, initialDelaySeconds: 30, periodSeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api-gateway }
+spec:
+  selector: { app: api-gateway }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: auth-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: auth-service } }
+  template:
+    metadata: { labels: { app: auth-service } }
+    spec:
+      containers:
+        - name: auth-service
+          image: hms-auth-service:latest
+          ports: [{ containerPort: 8081 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: auth-service }
+spec:
+  selector: { app: auth-service }
+  ports: [{ port: 8081, targetPort: 8081 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: patient-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: patient-service } }
+  template:
+    metadata: { labels: { app: patient-service } }
+    spec:
+      containers:
+        - name: patient-service
+          image: hms-patient-service:latest
+          ports: [{ containerPort: 8082 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: patient-service }
+spec:
+  selector: { app: patient-service }
+  ports: [{ port: 8082, targetPort: 8082 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: doctor-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: doctor-service } }
+  template:
+    metadata: { labels: { app: doctor-service } }
+    spec:
+      containers:
+        - name: doctor-service
+          image: hms-doctor-service:latest
+          ports: [{ containerPort: 8083 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: doctor-service }
+spec:
+  selector: { app: doctor-service }
+  ports: [{ port: 8083, targetPort: 8083 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: appointment-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: appointment-service } }
+  template:
+    metadata: { labels: { app: appointment-service } }
+    spec:
+      containers:
+        - name: appointment-service
+          image: hms-appointment-service:latest
+          ports: [{ containerPort: 8084 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: appointment-service }
+spec:
+  selector: { app: appointment-service }
+  ports: [{ port: 8084, targetPort: 8084 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: billing-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: billing-service } }
+  template:
+    metadata: { labels: { app: billing-service } }
+    spec:
+      containers:
+        - name: billing-service
+          image: hms-billing-service:latest
+          ports: [{ containerPort: 8085 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: billing-service }
+spec:
+  selector: { app: billing-service }
+  ports: [{ port: 8085, targetPort: 8085 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: laboratory-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: laboratory-service } }
+  template:
+    metadata: { labels: { app: laboratory-service } }
+    spec:
+      containers:
+        - name: laboratory-service
+          image: hms-laboratory-service:latest
+          ports: [{ containerPort: 8086 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: laboratory-service }
+spec:
+  selector: { app: laboratory-service }
+  ports: [{ port: 8086, targetPort: 8086 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: document-service }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: document-service } }
+  template:
+    metadata: { labels: { app: document-service } }
+    spec:
+      serviceAccountName: hms-document
+      containers:
+        - name: document-service
+          image: hms-document-service:latest
+          ports: [{ containerPort: 8087 }]
+          envFrom: [{ configMapRef: { name: hms-config } }, { secretRef: { name: hms-secrets } }]
+          readinessProbe: { httpGet: { path: /actuator/health, port: 8087 }, initialDelaySeconds: 30, periodSeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: document-service }
+spec:
+  selector: { app: document-service }
+  ports: [{ port: 8087, targetPort: 8087 }]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: hms-document }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: frontend }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: frontend } }
+  template:
+    metadata: { labels: { app: frontend } }
+    spec:
+      containers:
+        - name: frontend
+          image: hms-frontend:latest
+          ports: [{ containerPort: 5173 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: frontend }
+spec:
+  selector: { app: frontend }
+  ports: [{ port: 5173, targetPort: 5173 }]

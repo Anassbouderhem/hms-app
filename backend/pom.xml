@@ -27,6 +27,7 @@
         <module>appointment-service</module>
         <module>billing-service</module>
         <module>laboratory-service</module>
+        <module>document-service</module>
     </modules>
 
     <properties>
@@ -37,6 +38,7 @@
         <jacoco.version>0.8.12</jacoco.version>
         <sonar.version>4.0.0.4121</sonar.version>
         <logstash-logback.version>7.4</logstash-logback.version>
+        <oci.sdk.version>3.97.2</oci.sdk.version>
 
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>

@@ -1,0 +1,42 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: hms
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - workloads.yaml
+  - ingress.yaml
+
+# Remplacer les images locales par les images OCIR après leur push.
+images:
+  - name: hms-eureka-server
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/eureka-server
+    newTag: latest
+  - name: hms-api-gateway
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/api-gateway
+    newTag: latest
+  - name: hms-auth-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/auth-service
+    newTag: latest
+  - name: hms-patient-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/patient-service
+    newTag: latest
+  - name: hms-doctor-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/doctor-service
+    newTag: latest
+  - name: hms-appointment-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/appointment-service
+    newTag: latest
+  - name: hms-billing-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/billing-service
+    newTag: latest
+  - name: hms-laboratory-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/laboratory-service
+    newTag: latest
+  - name: hms-document-service
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/document-service
+    newTag: latest
+  - name: hms-frontend
+    newName: REGION.ocir.io/TENANCY_NAMESPACE/hms-services/frontend
+    newTag: latest
