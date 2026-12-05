@@ -14,9 +14,12 @@ A microservices-based Hospital Management System built with Spring Boot, Spring 
 | appointment-service  | 8084 | appointment_db   | Bookings; calls patient/doctor via Feign |
 | billing-service      | 8085 | billing_db       | Bills; consumes appointment events       |
 | laboratory-service   | 8086 | lab_db           | Lab tests and results                    |
+| document-service     | 8087 | document_db      | Medical documents in OCI Object Storage  |
 | frontend (React/Vite)| 5173 | -                | UI; talks only to the gateway            |
 
 Roles: `ADMIN`, `DOCTOR`, `PATIENT`.
+
+The document module uploads metadata to `document_db` and file content to OCI Object Storage when `OCI_STORAGE_ENABLED=true`. Without OCI, it uses `backend/document-service/data/documents` for local development.
 
 ### Roles & permissions matrix
 
